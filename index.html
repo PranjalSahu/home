@@ -1,663 +1,777 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html class="gr__people_eecs_berkeley_edu"><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
-  <meta name="generator" content="HTML Tidy for Linux/x86 (vers 11 February 2007), see www.w3.org">
-  <style type="text/css">
-  /* Design Credits: Jon Barron and Abhishek Kar and Saurabh Gupta*/
-  a {
-  color: #1772d0;
-  text-decoration:none;
-  }
-  a:focus, a:hover {
-  color: #f09228;
-  text-decoration:none;
-  }
-  body,td,th {
-    font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-size: 15px;
-    font-weight: 400
-  }
-  heading {
-    font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-size: 18px;
-    font-weight: 1000
-  }
-  strong {
-    font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-size: 15px;
-    font-weight: 800
-  }
-  strongred {
-    font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
-    color: 'red' ;
-    font-size: 14px
-  }
-  sectionheading {
-    font-family: 'Titillium Web', Verdana, Helvetica, sans-serif;
-    font-size: 22px;
-    font-weight: 600
-  }
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pranjal Sahu is a Senior AI Scientist at Siemens Healthineers working on medical imaging, multimodal AI, and radiology report generation.">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Pranjal Sahu | Medical Imaging AI</title>
+  <script>
+    const savedTheme = localStorage.getItem('homepage-theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.dataset.theme = savedTheme;
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a35;
+      --muted: #526670;
+      --paper: #f5f7f6;
+      --surface: #ffffff;
+      --line: #dce5e4;
+      --teal: #087e83;
+      --teal-dark: #075d63;
+      --mint: #e4f2ee;
+      --gold: #f4c76a;
+      --navy: #143947;
+      --shadow: 0 16px 45px rgba(20, 57, 71, .08);
+      --header-line: rgba(220, 229, 228, .8);
+      --header-background: rgba(245, 247, 246, .92);
+      --hero-glow: radial-gradient(circle, rgba(210, 235, 226, .8), rgba(245, 247, 246, 0) 68%);
+      --image-background: #edf2f0;
+      --portrait-accent: #acd1c7;
+      --tag-border: #d5e8e2;
+      --tag-background: #f0f8f5;
+      --tag-ink: #285c5e;
+      --status-ink: #855a16;
+      --link-hover: #b35e1c;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e7f0ef;
+      --muted: #a8b8ba;
+      --paper: #0e171c;
+      --surface: #172329;
+      --line: #2c3b42;
+      --teal: #53c1b6;
+      --teal-dark: #67d1c5;
+      --mint: #1f3638;
+      --gold: #efc76d;
+      --navy: #0a252f;
+      --shadow: 0 16px 45px rgba(0, 0, 0, .24);
+      --header-line: rgba(90, 112, 118, .35);
+      --header-background: rgba(14, 23, 28, .94);
+      --hero-glow: radial-gradient(circle, rgba(26, 69, 67, .62), rgba(14, 23, 28, 0) 68%);
+      --image-background: #202b30;
+      --portrait-accent: #3b6962;
+      --tag-border: #314a4c;
+      --tag-background: #1b3335;
+      --tag-ink: #b9e8df;
+      --status-ink: #efc76d;
+      --link-hover: #f0bf74;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { overflow-x: clip; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--teal-dark); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+    a:hover { color: var(--link-hover); }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+    img { display: block; max-width: 100%; }
+    p { margin: 0 0 1rem; }
+
+    .skip-link {
+      position: absolute;
+      top: -5rem;
+      left: 1rem;
+      z-index: 20;
+      padding: .65rem 1rem;
+      background: var(--surface);
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--header-line);
+      background: var(--header-background);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-wrap, main, .site-footer {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-weight: 750;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    .nav-links a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--teal-dark); }
+    .theme-toggle {
+      min-height: 36px;
+      padding: .35rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding: clamp(4rem, 8vw, 7rem) 0 3.5rem;
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 2rem;
+      right: 0;
+      z-index: -1;
+      width: 35rem;
+      height: 35rem;
+      border-radius: 50%;
+      background: var(--hero-glow);
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin-bottom: .85rem;
+      color: var(--teal-dark);
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { margin-top: 0; color: var(--ink); line-height: 1.15; }
+    h1 { max-width: 720px; margin-bottom: 1.1rem; font-size: clamp(2.5rem, 6vw, 4.7rem); letter-spacing: -.065em; }
+    h1 span { color: var(--teal); }
+    .hero-copy { max-width: 700px; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.2rem); }
+    .hero-copy strong { color: var(--ink); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: .6rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .button.primary { border-color: var(--teal); background: var(--teal); color: #fff; }
+    .button.primary:hover { background: var(--teal-dark); }
+    .button.profile-link { border-color: var(--teal); background: var(--mint); color: var(--teal-dark); }
+
+    .portrait-wrap { position: relative; justify-self: center; width: min(100%, 300px); }
+    .portrait-wrap::after {
+      position: absolute;
+      right: 16px;
+      bottom: -16px;
+      z-index: -1;
+      width: 72%;
+      height: 72%;
+      border: 1px solid var(--portrait-accent);
+      border-radius: 45% 55% 52% 48%;
+      content: "";
+      transform: rotate(12deg);
+    }
+
+    .portrait {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 7px solid rgba(255, 255, 255, .9);
+      border-radius: 47% 53% 45% 55%;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-note {
+      position: absolute;
+      right: 0;
+      bottom: 1.4rem;
+      max-width: 180px;
+      padding: .7rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+
+    .hero-note strong { display: block; color: var(--ink); font-size: .95rem; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      margin: 1rem 0 5.5rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--line);
+      box-shadow: 0 8px 26px rgba(20, 57, 71, .035);
+    }
+
+    .metric { padding: 1.35rem 1.6rem; background: var(--surface); }
+    .metric strong { display: block; color: var(--teal-dark); font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .metric span { color: var(--muted); font-size: .84rem; }
+
+    section { scroll-margin-top: 90px; }
+    .section { margin: 0 0 6rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.8rem, 3.5vw, 2.7rem); letter-spacing: -.05em; }
+    .section-heading p { max-width: 490px; margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .research-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 8px 26px rgba(20, 57, 71, .035);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .research-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .research-card img { width: 100%; height: 230px; padding: 1rem; background: var(--image-background); object-fit: contain; }
+    .research-card-body { padding: 1.25rem 1.35rem 1.4rem; }
+    .research-card h3 { margin-bottom: .55rem; font-size: 1.15rem; letter-spacing: -.02em; }
+    .research-card p { margin-bottom: .8rem; color: var(--muted); font-size: .91rem; }
+    .paper-meta { color: var(--teal-dark); font-size: .78rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .paper-link { font-size: .88rem; font-weight: 700; }
+
+    .work-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 1.4rem; align-items: start; }
+    .timeline { display: grid; gap: 1rem; }
+    .job, .side-card, .education-card, .project-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 8px 26px rgba(20, 57, 71, .035);
+    }
+
+    .job { padding: 1.35rem 1.45rem; }
+    .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .8rem; }
+    .job h3 { margin: 0; font-size: 1.1rem; }
+    .job .role { display: block; color: var(--teal-dark); font-size: .9rem; font-weight: 700; }
+    .job .date { color: var(--muted); font-size: .86rem; }
+    .job ul { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .91rem; }
+    .job li + li { margin-top: .48rem; }
+    .side-stack { display: grid; gap: 1rem; }
+    .side-card { padding: 1.35rem; }
+    .side-card h3 { margin-bottom: .8rem; font-size: 1rem; }
+    .side-card p, .side-card li { color: var(--muted); font-size: .88rem; }
+    .side-card ul { margin: 0; padding-left: 1.05rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tag { padding: .28rem .58rem; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-background); color: var(--tag-ink); font-size: .75rem; font-weight: 650; }
+
+    .project-grid, .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .project-card, .education-card { padding: 1.4rem; }
+    .project-card h3, .education-card h3 { margin-bottom: .45rem; font-size: 1.1rem; }
+    .project-card p, .education-card p { margin-bottom: .75rem; color: var(--muted); font-size: .9rem; }
+    .project-card a { font-weight: 700; }
+
+    .publication-list { border-top: 1px solid var(--line); }
+    .publication {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 1rem;
+      padding: 1rem .25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .publication-year { padding-top: .15rem; color: var(--teal-dark); font-size: .84rem; font-weight: 800; }
+    .publication h3 { margin: 0 0 .28rem; font-size: 1rem; line-height: 1.4; }
+    .publication p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .publication .authors { margin-bottom: .22rem; }
+    .publication .status { color: var(--status-ink); font-weight: 700; }
+    .publication a { text-decoration: none; }
+    .publication a:hover { text-decoration: underline; }
+
+    .award-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .award {
+      padding: 1rem 1.1rem;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border-radius: 22px;
+      background: var(--navy);
+      color: #e9f4f3;
+    }
+
+    .contact-panel h2 { margin-bottom: .55rem; color: #fff; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.045em; }
+    .contact-panel p { margin: 0; color: #c4d7d9; }
+    .contact-panel .button { flex: 0 0 auto; border: 0; background: var(--gold); color: #203b42; }
+    .site-footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .8rem; }
+    .site-footer a { color: inherit; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3.5rem; }
+      .portrait-wrap { width: min(62%, 250px); margin: 0 1rem 1rem 0; }
+      .hero-note { right: -1.5rem; }
+      .metrics { margin-bottom: 4.5rem; }
+      .metric { padding: 1rem; }
+      .work-layout { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-wrap, main, .site-footer { width: min(100% - 28px, 1120px); }
+      .nav-wrap { align-items: start; flex-direction: column; gap: .2rem; padding: .85rem 0; }
+      .nav-links { gap: .35rem 1rem; }
+      .nav-links a { font-size: .82rem; }
+      .hero { gap: 1rem; padding: 3rem 0 2.5rem; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+      .metric strong { flex: 0 0 auto; }
+      .research-grid, .project-grid, .education-grid, .award-strip { grid-template-columns: 1fr; }
+      .research-card img { height: 205px; }
+      .publication { grid-template-columns: 48px 1fr; gap: .6rem; }
+      .contact-panel { align-items: start; flex-direction: column; }
+      .site-footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
   </style>
-  <link rel="icon" type="image/png" href="files/sbu.gif">
-  <script async="" src="files/analytics.js"></script><script type="text/javascript" src="files/hidebib.js"></script>
-  <title>Pranjal Sahu</title>
-  <meta name="Pranjal Sahu&#39;s Stony Brook Homepage" http-equiv="Content-Type" content="Pranjal Sahu&#39;s Stony Brook Homepage">
-  <link href="files/css" rel="stylesheet" type="text/css">
-  
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-128589503-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'UA-128589503-1');
-</script>
-
-
 </head>
-
-<body data-gr-c-s-loaded="true">
-<table width="1000" border="0" align="center" cellspacing="0" cellpadding="20">
-  <tbody><tr><td>
-
-<p align="center"><font size="7">Pranjal Sahu</font><br>
-    <b>Email</b>:
-    <font id="email" style="display:inline;">psahu@cs.stonybrook.edu </font>
-<br></br>
-  <!-- </p><table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"> -->
-  
-
-  <tbody><tr>
-    <td width="60%" valign="middle" align="justify">
-    <p>I did my PhD in Computer Science under the guidance of <a href="http://www3.cs.stonybrook.edu/~qin/">Dr. Hong Qin</a> at Stony Brook University. My research focus 
-      is on Deep Learning applications in the field of Biomedical Imaging. Some of the problems which I work on include image classification, projection de-noising, volume reconstruction etc. I did my summer internship at <a href="https://www.siemens-healthineers.com/en-us/">Siemens Healthineers</a>, Malvern in 2019 and 2020 where I worked on pathological lung volume segmentation from CT scans.
-    <br/>    <br/>
-    I did my Bachelors (Hons) in Computer Science from <a href="http://cse.iitkgp.ac.in/">IIT Kharagpur</a> in 2013 and later gained experience in software development working in startups for 3 years.
-    I was fortunate to take Computer Vision and Computer Graphics courses under <a href="http://www.iitkgp.ac.in/department/EE/faculty/ee-rajiv">Dr. Rajiv Ranjan Sahay</a> and <a href="http://www.facweb.iitkgp.ac.in/~jay/">Dr. Jayanta Mukhopadhyay</a>  at IIT Kharagpur which motivated me to pursue PhD in this field. 
-    I am active on Twitter where I regularly share interesting blog posts and resources related to Deep Learning, Computer Vision, Computer Graphics and Optimization.
-    <br/> <br/>
-     <h1 style="font-size:1.05vw">I am currently a Senior Research Scientist at Siemens Healthineers Princeton NJ. </h1>
-    </a><p align="center"><a>
-    <a href="allpdfs/CV.pdf"> CV </a> |
-    </a><a href="https://scholar.google.com/citations?user=W0LtyTkAAAAJ&hl=en&amp;hl=en&amp;oi=ao">Google Scholar</a> | <a href="https://github.com/PranjalSahu">Github</a> | <a href="https://twitter.com/pranjalsahu"> Twitter </a> | 
-    <a href="https://www.linkedin.com/in/pranjal-sahu-89a3a623"> LinkedIn </a> |
-    <a href="https://www.researchgate.net/profile/Pranjal_Sahu3"> ResearchGate </a> |
-    <a href="https://www.proquest.com/openview/c52b41bc37a2716120d083aaa6090e69/1.pdf?pq-origsite=gscholar&cbl=18750&diss=y"> PhD Thesis </a>
-    
-    </p>
-    </td>
-
-    <td width="30%"><img src="files/profile_pranjal.png" width="95%"></a></td>
-  </tr>
-</tbody></table>
-
-<table width="60%" align="center" border="0" cellspacing="0" cellpadding="20">
-  <tbody><tr><td><sectionheading>Journal Publications</sectionheading></td></tr>
-</tbody></table>
-<table width="60%" align="center" border="0" cellspacing="0" cellpadding="20">
-
-  <tbody>
-
-
-
-
-<tr>
-    <td width="33%" valign="top" align="center"><img src="files/intror.png" alt="sym" width="90%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="JBHI20">
-      <heading>Structure Correction for Robust Volume Segmentation in Presence of Tumors</heading></a>
-      <br><strong>Pranjal Sahu</strong>, Yiyuan Zhao, Parmeet Bhatia, Luca Bogoni, Anna Jerebko, and Hong Qin<br>
-      </p>
-
-      <div class="paper" id="lightweightnodule2020">
-      <a href="javascript:toggleblock(&#39;largeScaleCuriosity2020_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/342368058_Structure_Correction_for_Robust_Volume_Segmentation_in_Presence_of_Tumors">pdf</a> |
-      <!--<a shape="rect" href="javascript:togglebib(&#39;lightweightnodule2018&#39;)" class="togglebib">bibtex</a> -->
-      <a shape="rect" href="javascript:togglebib(&#39;lightweightnodule2020&#39;)" class="togglebib">bibtex</a>
-      <em><br>IEEE Journal of Biomedical and Health Informatics, J-BHI</em>, 2020<br> <b>Impact Factor: 5.180</b>
-
-      <p align="justify"> <i id="largeScaleCuriosity2020_abs" style="display: none;">CNN based lung segmentation models in absence of diverse training dataset fail to segment lung volumes in presence of severe pathologies such as large masses, scars, and tumors. To rectify this problem, we propose a multi-stage algorithm for lung volume segmentation from CT scans. The algorithm uses a 3D CNN in the first stage to obtain a coarse segmentation of the left and right lungs. In the second stage, shape correction is performed on the segmentation mask using a 3D structure correction CNN. A novel data augmentation strategy is adopted to train a 3D CNN which helps in incorporating global shape prior. Finally, the shape corrected segmentation mask is up-sampled and refined using a parallel flood-fill operation. The proposed multi-stage algorithm is robust in the presence of large nodules/tumors and does not require labeled segmentation masks for entire pathological lung volume for training. Through extensive experiments conducted on publicly available datasets such as NSCLC, LUNA, and LOLA11 we demonstrate that the proposed approach improves the recall of large juxtapleural tumor voxels by at least 15% over state-of-the-art models without sacrificing segmentation accuracy in case of normal lungs. The proposed method also meets the requirement of CAD software by performing segmentation within 5 seconds which is significantly faster than present methods..</i></p>
-
-<pre xml:space="preserve" style="display: none;">@article{9122557,
-  author={P. {Sahu} and Y. {Zhao} and P. {Bhatia} 
-  and L. {Bogoni} and A. {Jerebko} and H. {Qin}},
-  journal={IEEE Journal of Biomedical and Health Informatics}, 
-  title={Structure Correction for Robust Volume 
-  Segmentation in Presence of Tumors}, 
-  year={2020},
-  volume={},
-  number={},
-  pages={1-1},
-  doi={10.1109/JBHI.2020.3004296}}
-</pre>
-
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Pranjal Sahu</a>
+      <div class="nav-links">
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
       </div>
-    </td>
-  </tr>
+    </nav>
+  </header>
 
-<tr>
-    <td width="33%" valign="top" align="center"><img src="files/lightweightlung.png" alt="sym" width="90%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="JBHI18">
-      <!-- <img src="files/new.png" alt="[NEW]" width="6%" style="border-style: none"> -->
-      <heading>A Lightweight Multi-section CNN for Lung Nodule Classification and Malignancy Estimation</heading></a>
-      <br><strong>Pranjal Sahu</strong>, Dantong Yu, Mallesham Dasari, Fei Hou and Hong Qin<br>
-      </p>
-
-      <div class="paper" id="lightweightnodule2018">
-      <a href="javascript:toggleblock(&#39;largeScaleCuriosity2018_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/328774789_A_Lightweight_Multi-section_CNN_for_Lung_Nodule_Classification_and_Malignancy_Estimation">pdf</a> |
-      <!--<a shape="rect" href="javascript:togglebib(&#39;lightweightnodule2018&#39;)" class="togglebib">bibtex</a> -->
-      <a shape="rect" href="javascript:togglebib(&#39;lightweightnodule2018&#39;)" class="togglebib">bibtex</a>
-      <em><br>IEEE Journal of Biomedical and Health Informatics, J-BHI</em>, 2018<br> <b>Impact Factor: 5.180 </b>
-
-      <p align="justify"> <i id="largeScaleCuriosity2018_abs" style="display: none;">The size and shape of a nodule are the essential
-indicators of malignancy in lung cancer diagnosis.
-However, effectively capturing the nodule\92s structural
-information from CT scans in a Computer-aided system
-is a challenging task. Unlike previous models which proposed
-computationally intensive deep ensemble models
-or 3D CNN models, we propose a lightweight, multiple
-view sampling based Multi-section CNN architecture. The
-model obtains a nodule\92s cross-sections from multiple view
-angles and encodes the nodule\92s volumetric information
-into a compact representation by aggregating information
-from its different cross-sections via a view pooling layer.
-The compact feature is subsequently used for the task of
-nodule classification. The method does not require nodule\92s
-spatial annotation and works directly on the crosssections
-generated from volume enclosing the nodule. We
-evaluated the proposed method on LIDC-IDRI dataset. It
-achieved state-of-the-art performance with a mean 93.18%
-classification accuracy. The architecture could also be used
-to select the representative cross-sections determining
-nodule\92s malignancy which facilitates in the interpretation
-of results. Because of being lightweight the model could
-be ported to mobile devices which brings the power of AI
-driven application directly into practitioner\92s hand.</i></p>
-
-<pre xml:space="preserve" style="display: none;">@article{sahu2018lightweight,
-  title={A lightweight multi-section CNN for lung nodule 
-  classification and malignancy estimation},
-  author={Sahu, Pranjal and Yu, Dantong and Dasari, 
-  Mallesham and Hou, Fei and Qin, Hong},
-  journal={IEEE journal of biomedical and health informatics},
-  volume={23},
-  number={3},
-  pages={960--968},
-  year={2018},
-  publisher={IEEE}
-}
-</pre>
-
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Medical imaging · Multimodal AI · Clinical translation</p>
+        <h1 id="intro-title">Building more <span>reliable AI</span> for medical imaging.</h1>
+        <p class="hero-copy">
+          I am a <strong>Senior AI Scientist at Siemens Healthineers</strong>, where I work on
+          radiology report generation, medical imaging foundation models, and practical evaluation
+          workflows. My work connects computer vision and language models with the realities of
+          clinical data, safety, and deployment.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#research">Explore my research</a>
+          <a class="button profile-link" href="https://scholar.google.com/citations?user=W0LtyTkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="button profile-link" href="https://www.linkedin.com/in/pranjal-sahu-89a3a623" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="button profile-link" href="https://github.com/PranjalSahu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="button" href="allpdfs/CV.pdf">Download CV</a>
+          <a class="button" href="mailto:pranjalsahu5@gmail.com">Email me</a>
+        </div>
       </div>
-    </td>
-  </tr>
-  
-<table width="60%" align="center" border="0" cellspacing="0" cellpadding="20">
-  <tbody><tr><td><sectionheading>Conference Publications</sectionheading></td></tr>
-</tbody></table>
-<table width="60%" align="center" border="0" cellspacing="0" cellpadding="20">
-
-  <tr>
-    <td width="33%" valign="top" align="center"><img src="files/bmvc4.png" alt="sym" width="90%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="BMVC21">
-      <img src="files/new.png" alt="[NEW]" width="6%" style="border-style: none">
-      <heading>Stabilized Semi-Supervised Training for COVID Lesion Segmentation</heading></a>
-      <br><strong>Pranjal Sahu</strong>, Vunnava Saikiran Kumar, and Hong Qin<br>
-      </p>
-
-      <div class="paper" id="bmvc_abs2021">
-      <a href="javascript:toggleblock(&#39;BMVC21_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/355480443_Stabilized_Semi-Supervised_Training_for_COVID_Lesion_Segmentation">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;bmvc_abs2021&#39;)" class="togglebib">bibtex</a>
-      <em><br>The British Machine Vision Conference, BMVC</em>, 2021<br>
-      <p align="justify"> <i id="BMVC21_abs" style="display: none;">We propose a novel stabilized semi-supervised training method to solve the 
-        challenging problem of covid lesion segmentation in CT scans. We first study the limitations 
-        of current models and based on our findings we introduce a lightweight SU-Net (Small U-Net) architecture. 
-        During training we feed the CT scans in sorted order of lesion occupancy and calculate a reliability 
-        score at each epoch to determine the stopping criteria. We test the proposed method on the largest publicly 
-        available COVID CT dataset called MOSMED dataset. By harnessing around 800 un-labelled COVID CT volumes 
-        comprising 25k CT slices, we improve the segmentation accuracy by around 2-4 dice percentage points depending 
-        upon the availability of labelled training data. We also compare our method with a recently published COVID 
-        lesion segmentation method called Semi-InfNet. The proposed method outperforms Semi-InfNet model and achieves 
-        state-of-the-art covid segmentation result on MOSMED dataset.</i></p>
-
-<pre xml:space="preserve" style="display: none;">@inproceedings{sahu2021interactive,
-  title={Interactive Smoothing Parameter Optimization in DBT Reconstruction Using Deep Learning},
-  author={Sahu, Pranjal and Kumar, Vunnava Saikiran and Qin, Hong},
-  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},
-  year={2021}
-}
-
+      <div class="portrait-wrap">
+        <img class="portrait" src="files/profile_pranjal.png" alt="Portrait of Pranjal Sahu">
+        <div class="hero-note"><strong>Princeton, New Jersey</strong>Siemens Healthineers</div>
       </div>
-    </td>
-  </tr>
+    </section>
 
-
-<tr>
-    <td width="33%" valign="top" align="center"><img src="files/ipmi_supp_temp1.png" alt="sym" width="90%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="MICCAI21">
-      <img src="files/new.png" alt="[NEW]" width="6%" style="border-style: none">
-      <heading>Interactive Smoothing Parameter Optimization in DBT Reconstruction using Deep learning</heading></a>
-      <br><strong>Pranjal Sahu</strong>, Hailiang Huang, Wei Zhao, and Hong Qin<br>
-      </p>
-
-      <div class="paper" id="miccai_abs2021">
-      <a href="javascript:toggleblock(&#39;MICCAI21_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/354787910_Interactive_Smoothing_Parameter_Optimization_in_DBT_Reconstruction_Using_Deep_Learning">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;miccai_abs2021&#39;)" class="togglebib">bibtex</a>
-      <em><br>Medical Image Computing and Computer Assisted Intervention, MICCAI</em>, 2021<br>
-      <p align="justify"> <i id="MICCAI21_abs" style="display: none;">Medical image reconstruction algorithms such as PenalizedWeighted Least Squares (PWLS) 
-        typically rely on a good choice of tuningparameters such as the number of iterations, the strength of regularizar,etc. 
-        However, obtaining a good estimate of such parameters is often doneusing trial and error methods. 
-        This process is very time consuming andlaborious  especially  for  high  resolution  images.  
-        To  solve  this  problemwe  propose  an  interactive  framework.  We  focus  on  the  regularizationparameter and train a CNN to imitate its 
-        impact on image for varyingvalues. The trained CNN can be used by a human practitioner to tunethe regularization strength on-the-fly as per the requirements. 
-        Taking theexample of Digital Breast Tomosynthesis reconstruction, we demonstrate the feasibility of our approach and 
-        also discuss the future applications of  this  interactive  reconstruction  approach.  We  also  test  the  proposed methodology 
-        on public Walnut and Lodopab CT reconstruction datasetsto show it can be generalized to CT reconstruction as well.</i></p>
-
-<pre xml:space="preserve" style="display: none;">@inproceedings{sahu2021interactive,
-  title={Interactive Smoothing Parameter Optimization in DBT Reconstruction Using Deep Learning},
-  author={Sahu, Pranjal and Huang, Hailiang and Zhao, Wei and Qin, Hong},
-  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},
-  pages={57--67},
-  year={2021},
-  organization={Springer}
-}
-
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Research snapshots</p>
+          <h2 id="research-title">From image evidence to useful decisions</h2>
+        </div>
+        <p>Selected publication figures and example report interfaces from applied work. Product screenshots are illustrative, not for clinical use.</p>
       </div>
-    </td>
-  </tr>
 
-<tr>
-    <td width="33%" valign="top" align="center"><img src="files/infocom.png" alt="sym" width="100%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="rsna19">
-      <heading>Streaming 360-Degree Videos Using Super-Resolution</heading>
-      </a>      <br>Mallesham Dasari, Arani Bhattacharya, Santiago Vargas, <strong>Pranjal Sahu</strong>, et al.<br>
-      </p>
+      <div class="research-grid">
+        <article class="research-card">
+          <img src="files/ai-report-example.png" alt="Example AI-generated chest X-ray report shown alongside prior and current chest X-ray images">
+          <div class="research-card-body">
+            <p class="paper-meta">Siemens Healthineers · Image to report</p>
+            <h3>Bringing images and clinical context into X-ray reporting</h3>
+            <p>My work combines chest X-rays, clinical history, and language models to generate structured report drafts, with LoRA fine-tuning to improve factual accuracy and consistency.</p>
+            <p style="margin:.55rem 0 0;font-size:.75rem">Example report interface; shown for illustration, not for clinical use.</p>
+          </div>
+        </article>
 
+        <article class="research-card">
+          <img src="files/ct-report-example.png" alt="Example CT lung cancer screening report interface alongside an axial CT image with a highlighted nodule">
+          <div class="research-card-body">
+            <p class="paper-meta">Siemens Healthineers · CT reporting</p>
+            <h3>Supporting lung cancer screening reports from CT</h3>
+            <p>I integrated nodule, cardiac, rib-fracture, and other AI outputs into a CT reporting workflow, with agent-based evaluation and safety gating.</p>
+            <p style="margin:.55rem 0 0;font-size:.75rem">Example report interface; shown for illustration, not for clinical use.</p>
+          </div>
+        </article>
 
-<div class="paper" id="infocom2020">
-      <a href="javascript:toggleblock(&#39;infocom2020a&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/339114778_Streaming_360-Degree_Videos_Using_Super-Resolution">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;infocom2020&#39;)" class="togglebib">bibtex</a>
-      <br><em>INFOCOM,</em> 2020 <br>
+        <!--
+        <article class="research-card">
+          <img src="files/patchclip-figure1.jpg" alt="PatchCLIP training and inference overview, showing patch-level vision-language alignment and a chest X-ray localization map">
+          <div class="research-card-body">
+            <p class="paper-meta">Vision-language localization · 2026</p>
+            <h3>PatchCLIP: connecting image patches to clinical text</h3>
+            <p>Patch-level contrastive learning adds localization cues to image-text training, producing finding maps alongside image-level predictions.</p>
+            <a class="paper-link" href="https://doi.org/10.1038/s41598-026-52235-x" target="_blank" rel="noopener noreferrer">Read the Scientific Reports paper ↗</a>
+            <p style="margin:.55rem 0 0;font-size:.75rem">Figure 1 by Bhat et al., <em>Scientific Reports</em> (2026), CC BY 4.0.</p>
+          </div>
+        </article>
+        -->
 
-      <p align="justify"> <i id="infocom2020a" style="display: none;">360 degree videos provide an immersive experience to users, but require considerably more bandwidth to stream compared to regular videos. State-of-the-art 360 \BF video streaming systems use viewport prediction to reduce bandwidth requirement , that involves predicting which part of the video the user will view and only fetching that content. However, viewport prediction is error prone resulting in poor user Quality of Experience (QoE). We design PARSEC, a 360 \BF video streaming system that reduces bandwidth requirement while improving video quality. PARSEC trades off bandwidth for additional client-side computation to achieve its goals. PARSEC uses an approach based on super-resolution, where the video is significantly compressed at the server and the client runs a deep learning model to enhance the video to a much higher quality. PARSEC addresses a set of challenges associated with using super-resolution for 360 \BF video streaming: large deep learning models, slow inference rate, and variance in the quality of the enhanced videos. To this end, PAR-SEC trains small micro-models over shorter video segments, and then combines traditional video encoding with super-resolution techniques to overcome the challenges. We evaluate PARSEC on a real WiFi network, over a broadband network trace released by FCC, and over a 4G/LTE network trace. PARSEC significantly outperforms the state-of-art 360 \BF video streaming systems while reducing the bandwidth requirement.</i></p>
-<pre xml:space="preserve" style="display: none;">
-@inproceedings{dasari2020streaming,
-  title={Streaming 360-degree videos using super-resolution},
-  author={Dasari, Mallesham and Bhattacharya, Arani and Vargas, Santiago and Sahu, Pranjal and 
-  Balasubramanian, Aruna and Das, Samir R},
-  booktitle={IEEE INFOCOM 2020-IEEE Conference on Computer Communications},
-  pages={1977--1986},
-  year={2020},
-  organization={IEEE}
-}
-</div>
+        <article class="research-card">
+          <img src="files/intror.png" alt="CT slices showing lung segmentation masks, including a pathological case">
+          <div class="research-card-body">
+            <p class="paper-meta">Robust CT segmentation</p>
+            <h3>Keeping lung segmentation reliable around tumors</h3>
+            <p>A multi-stage approach combines coarse segmentation with learned shape correction to better handle severe pathology.</p>
+            <a class="paper-link" href="https://doi.org/10.1109/JBHI.2020.3004296" target="_blank" rel="noopener noreferrer">Read the JBHI paper ↗</a>
+          </div>
+        </article>
 
+        <article class="research-card">
+          <img src="files/lightweightlung.png" alt="Multiple nodule cross-sections and 3D views used for lung nodule classification">
+          <div class="research-card-body">
+            <p class="paper-meta">Lung nodule AI</p>
+            <h3>Learning from multiple views of a nodule</h3>
+            <p>A lightweight multi-section CNN aggregates cross-sections from different views for nodule classification and malignancy estimation.</p>
+            <a class="paper-link" href="https://doi.org/10.1109/JBHI.2018.2879834" target="_blank" rel="noopener noreferrer">Read the JBHI paper ↗</a>
+          </div>
+        </article>
 
-    </td>
-  </tr>
+        <article class="research-card">
+          <img src="files/bmvc4.png" alt="Diagram of a semi-supervised training workflow for COVID-19 lesion segmentation">
+          <div class="research-card-body">
+            <p class="paper-meta">Semi-supervised learning</p>
+            <h3>Making better use of unlabeled CT scans</h3>
+            <p>A stabilized training strategy uses pseudo-labels and a lightweight network for COVID-19 lesion segmentation.</p>
+            <a class="paper-link" href="https://scholar.google.com/scholar?q=Stabilized+Semi-Supervised+Training+for+COVID+Lesion+Segmentation" target="_blank" rel="noopener noreferrer">Find the BMVC paper ↗</a>
+          </div>
+        </article>
 
+        <article class="research-card">
+          <img src="files/ipmi_supp_temp1.png" alt="Digital breast tomosynthesis reconstruction examples at different smoothing settings">
+          <div class="research-card-body">
+            <p class="paper-meta">Interactive reconstruction</p>
+            <h3>Making reconstruction parameters easier to tune</h3>
+            <p>A learned surrogate previews how smoothing changes reconstruction, helping practitioners explore settings interactively.</p>
+            <a class="paper-link" href="https://scholar.google.com/scholar?q=Interactive+Smoothing+Parameter+Optimization+in+DBT+Reconstruction+using+Deep+Learning" target="_blank" rel="noopener noreferrer">Find the MICCAI paper ↗</a>
+          </div>
+        </article>
 
-<tr>
-    <td width="33%" valign="top" align="center"><img src="files/rsna1.jpg" alt="sym" width="100%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="rsna19">
-      <heading>Scatter correction with deep learning approach for contrast enhanced digital breast tomosynthesis (CEDBT) 
-        in both cranio-caudal (CC) view and mediolateral oblique (MLO) view</heading>
-      </a>      <br>Xiaoyu Duan, <strong>Pranjal Sahu</strong>, Hailiang Huang, Wei Zhao<br>
-      </p>
+        <article class="research-card">
+          <img src="files/rsna1.jpg" alt="Digital breast tomosynthesis scatter correction evaluation results">
+          <div class="research-card-body">
+            <p class="paper-meta">Breast imaging</p>
+            <h3>Fast scatter correction for contrast-enhanced DBT</h3>
+            <p>A CNN-based method estimates scatter maps for both cranio-caudal and mediolateral-oblique views.</p>
+            <a class="paper-link" href="https://doi.org/10.1117/1.JMI.10.S2.S22404" target="_blank" rel="noopener noreferrer">Read the Journal of Medical Imaging paper ↗</a>
+          </div>
+        </article>
 
-
-<div class="paper" id="iwbi2020a">
-      <a href="javascript:toggleblock(&#39;iwbi_2020a&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/341590128_Scatter_correction_with_deep_learning_approach_for_contrast_enhanced_digital_breast_tomosynthesis_CEDBT_in_both_cranio-caudal_CC_view_and_mediolateral_oblique_MLO_view">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;iwbi2020a&#39;)" class="togglebib">bibtex</a>
-      <br><em>IWBI,</em> 2020 <strong>(Oral)</strong> <br>
-
-      <p align="justify"> <i id="iwbi_2020a" style="display: none;">Contrast enhanced digital breast tomosynthesis (CEDBT) utilizes weighted subtraction of high energy (HE) and low energy (LE) DBT
-to generate a 3D iodinated contrast enhancement map of the breast, and potentially improve breast lesion detection and
-characterization. However, the increased scattered radiation at HE exacerbates the cupping artifact. Monte Carlo (MC) based
-scatter correction (SC) method suffers from long computation time, and kernel-based method is less accurate, especially near the
-breast edge due to thickness roll-off. This work is aimed at developing fast and accurate SC using Convolutional Neural Network
-(CNN).</i></p>
-<pre xml:space="preserve" style="display: none;">
-@inproceedings{duan2020scatter,
-  title={Scatter correction with deep learning
-  approach for contrast enhanced digital
-  breast tomosynthesis (CEDBT) in both
-  cranio-caudal (CC) view and mediolateral oblique (MLO) view},
-  author={Duan, Xiaoyu and Sahu, Pranjal and
-  Huang, Hailiang and Zhao, Wei},
-  booktitle={15th International Workshop
-  on Breast Imaging (IWBI2020)},
-  volume={11513},
-  pages={115130Q},
-  year={2020},
-  organization={International Society
-  for Optics and Photonics}
-}
-</div>
-
-
-    </td>
-  </tr>
-
-<!-- <tr>
-    <td width="33%" valign="top" align="center"><img src="files/rsna1.jpg" alt="sym" width="100%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="rsna19">
-      <img src="files/new.png" alt="[NEW]" width="6%" style="border-style: none">
-      <heading>Effect of scatter correction on image noise in contrast-enhanced digital breast tomosynthesis</heading>
-      </a>      <br>Hailiang Huang, Xiaoyu Duan, <strong>Pranjal Sahu</strong>, Wei Zhao<br>
-      </p>
-
-
-<div class="paper" id="iwbi2020b">
-      <a href="javascript:toggleblock(&#39;iwbi_2020b&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/341590827_Effect_of_scatter_correction_on_image_noise_in_contrast-enhanced_digital_breast_tomosynthesis">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;iwbi2020b&#39;)" class="togglebib">bibtex</a>
-      <br><em>IWBI,</em> 2020  <br>
-
-      <p align="justify"> <i id="iwbi_2020b" style="display: none;">Abstract</i></p>
-<pre xml:space="preserve" style="display: none;">
-@inproceedings{huang2020effect,
-  title={Effect of scatter correction on image noise 
-  in contrast-enhanced digital breast tomosynthesis},
-  author={Huang, Hailiang and Duan, Xiaoyu and 
-  Sahu, Pranjal and Zhao, Wei},
-  booktitle={15th International Workshop 
-  on Breast Imaging (IWBI2020)},
-  volume={11513},
-  pages={115130J},
-  year={2020},
-  organization={International Society 
-  for Optics and Photonics}}     
-</div> -->
-
-      
-    </td>
-  </tr>
-
-
-<tr>
-    <td width="33%" valign="top" align="center"><img src="files/openvct_pipeline.PNG" alt="sym" width="100%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="ISBI19">
-      <heading>Using virtual digital breast tomosynthesis for de-noising of low-dose projection images</heading></a>
-      <br><strong>Pranjal Sahu</strong>, Hailiang Huang, Wei Zhao and Hong Qin<br>
-      </p>
-
-      <div class="paper" id="isbi2019dbt">
-      <a href="javascript:toggleblock(&#39;dbt_2018&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/334418641_Using_Virtual_Digital_Breast_Tomosynthesis_for_De-Noising_of_Low-Dose_Projection_Images">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;isbi2019dbt&#39;)" class="togglebib">bibtex</a>
-      <br><em>IEEE International Symposium on Biomedical Imaging, ISBI,</em> 2019<br>
-
-      <p align="justify"> <i id="dbt_2018" style="display: none;">Digital Breast Tomosynthesis (DBT) provides a 
-        quasi-3D impression of the breast volume resulting in a better visualization
-of mass. However, one serious drawback of Tomosynthesis
-is that compared to Mammography, each projection gets
-lower x-ray dose resulting into higher quantum noise which
-seriously hampers the visibility of calcifications. To solve this
-problem we propose a Convolutional Neural Network model
-based on Adversarial loss. We train the deep network using
-synthetic data obtained from Virtual Clinical Trials. Unlike
-earlier works which tested model on phantoms only, we performed
-experiments on real samples obtained in clinical settings
-as well. Our approach shows encouraging results in denoising
-the projections. De-noised projections show higher
-perceptual similarity with mammograms and superior signalto-
-noise ratio. The reconstructed volume also enhances calcification
-visibility. Our work shows the viability of utilizing
-synthetic data for training the deep network for de-noising
-purposes.</i></p>
-<pre xml:space="preserve" style="display: none;">
-@inproceedings{sahu2019using,
-  title={Using Virtual Digital Breast Tomosynthesis 
-  for De-Noising of Low-Dose Projection Images},
-  author={Sahu, Pranjal and Huang, Hailiang and 
-  Zhao, Wei and Qin, Hong},
-  booktitle={2019 IEEE 16th International Symposium on 
-  Biomedical Imaging (ISBI 2019)},
-  pages={1647--1651},
-  year={2019},
-  organization={IEEE}
-}
-</pre>
+        <article class="research-card">
+          <img src="files/openvct_pipeline.PNG" alt="Open VCT pipeline for low-dose digital breast tomosynthesis acquisition simulation">
+          <div class="research-card-body">
+            <p class="paper-meta">Low-dose imaging</p>
+            <h3>Training projection denoising with virtual trials</h3>
+            <p>Virtual digital breast tomosynthesis supports denoising research while helping preserve visibility of small findings.</p>
+            <a class="paper-link" href="https://scholar.google.com/scholar?q=Using+virtual+digital+breast+tomosynthesis+for+de-noising+of+low-dose+projection+images" target="_blank" rel="noopener noreferrer">Find the ISBI paper ↗</a>
+          </div>
+        </article>
       </div>
-    </td>
-  </tr>
+    </section>
 
-
-  <tr>
-    <td width="33%" valign="top" align="center"><a ><img src="files/spie_image.jpg" alt="sym" width="100%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="SPIE18">
-      <heading>Apply lightweight deep learning on internet of things for low-cost and easy-to-access skin cancer detection</heading></a><br>
-      <strong>Pranjal Sahu</strong>, Dantong Yu, Hong Qin<br>
-      </p>
-
-      <div class="paper" id="cvprw18">
-      <a href="javascript:toggleblock(&#39;cvprw18_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/323590913_Apply_lightweight_deep_learning_on_internet_of_things_for_low-cost_and_easy-to-access_skin_cancer_detection">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;cvprw18&#39;)" class="togglebib">bibtex</a>
-      <br><em>Medical Imaging, SPIE, 2018 </em><strong>(Best Demo Award)</strong><br>
-
-      <p align="justify"> <i id="cvprw18_abs" style="display: none;">Melanoma is the most dangerous form of skin cancer that often resembles moles. Dermatologists often rec-ommend regular skin examination to identify and eliminate Melanoma in its early stages. To facilitate thisprocess, we propose a hand-held computer (smart-phone, Raspberry Pi) based assistant that classifies with thedermatologist-level accuracy skin lesion images into malignant and benign and works in a standalone mobiledevice without requiring network connectivity. In this paper, we propose and implement a hybrid approachbased on advanced deep learning model and domain-specific knowledge and features that dermatologists usefor the inspection purpose to improve the accuracy of classification between benign and malignant skin lesions.Here, domain-specific features include the texture of the lesion boundary, the symmetry of the mole, and theboundary characteristics of the region of interest. We also obtain standard deep features from a pre-trainednetwork optimized for mobile devices called Google\92s MobileNet. The experiments conducted on ISIC 2017 skincancer classification challenge demonstrate the effectiveness and complementary nature of these hybrid featuresover the standard deep features. We performed experiments with the training, testing and validation data splitsprovided in the competition. Our method achieved area of 0.805 under the receiver operating characteristiccurve. Our ultimate goal is to extend the trained model in a commercial hand-held mobile and sensor devicesuch as Raspberry Pi and democratize the access to preventive health care.</i></p>
-
-<pre xml:space="preserve" style="display: none;">
-  @inproceedings{sahu2018apply,
-  title={Apply lightweight deep learning 
-  on internet 
-  of things for low-cost and 
-  easy-to-access 
-  skin cancer detection},
-  author={Sahu, Pranjal and Yu, 
-  Dantong and Qin, Hong},
-  booktitle={Medical Imaging 2018: 
-  Imaging Informatics 
-  for Healthcare, Research, and Applications},
-  volume={10579},
-  pages={1057912},
-  year={2018},
-  organization={International Society 
-  for Optics and Photonics}
-}
-</pre>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">Research built for real workflows</h2>
+        </div>
+        <p>Developing models and infrastructure from early experimentation through evaluation and deployment.</p>
       </div>
-    </td>
-  </tr>
 
-  <!-- <tr>
-    <td width="33%" valign="top" align="center"><a ><img src="files/hpdc.jpg" alt="sym" width="100%" style="border-style: none"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="HPDC18">
-      <heading>In-Operando Tracking and Prediction of Transition in Material System using LSTM</heading></a><br><strong>Pranjal Sahu</strong>, Dantong Yu, Kevin Yager, Mallesham Dasari and Hong Qin<br>
-      
-      </p>
+      <div class="work-layout">
+        <div class="timeline">
+          <article class="job">
+            <div class="job-head">
+              <div><h3>Siemens Healthineers</h3><span class="role">Senior AI Scientist · Princeton, NJ</span></div>
+              <span class="date">Feb 2023 – Present</span>
+            </div>
+            <ul>
+              <li>Led development of an Image2Report database for 500K CT studies, including standardized findings, multi-rater annotations, curation, review, automated evaluation, and agentic evaluation workflows.</li>
+              <li>Developed a lung cancer screening CT reporting system integrating multiple AI models with large-scale agent-based evaluation and safety gating.</li>
+              <li>Built an X-ray image-to-report system integrating imaging, clinical history, and text with LLMs; used LoRA fine-tuning to improve factual accuracy and consistency.</li>
+              <li>Designed and evaluated CNN and Vision Transformer models for chest X-ray abnormality detection across more than one million images.</li>
+              <li>Improved CT nodule detection AUC from 0.89 to 0.94 with a second-stage classifier; contributed to clearance activities for a model that received FDA clearance in 2026.</li>
+            </ul>
+          </article>
 
-      <div class="paper" id="compgan18">
-      <a href="javascript:toggleblock(&#39;compgan18_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/325639886_In-Operando_Tracking_and_Prediction_of_Transition_in_Material_System_using_LSTM">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;compgan18&#39;)" class="togglebib">bibtex</a>
-      <br>
-      <em>Autonomous Infrastructure for Science, HPDC</em>, 2018<br>
-      <p align="justify"> <i id="compgan18_abs" style="display: none;">The structures of many material systems evolve as they are
-treated with physical processing. For instance, organic and
-inorganic crystalline materials frequently coarsen over time
-as they are thermally treated; with domains (grains) rotating
-and growing in size. When a material system undergoing the
-structural transformation is probed using x-ray scattering
-beams, the peaks in the scattering images will sharpen and
-intensify, and the scattering rings will become increasingly
-\92textured\92. Accurate identification of the transition frame in
-advance brings multiple benefits to the NSLS-II in-operando
-experiments of studying material systems such as minimal
-beamline damage to samples, reduced energy costs, and the
-optimal sampling of material properties. In this paper, we
-formulate the prediction and identification of the structural
-transition event as a classification problem and apply a novel
-LSTM model to identify sequences having transition event.
-The preliminary results of the experiments are encouraging
-and confirm the viability of the detection and prediction of
-transition in advance. Our ultimate goal is to deploy such a
-prediction system in the real-world environment at the selected
-beamline of NSLS-II for improving the efficiency of
-the experimental facility.</i></p>
+          <article class="job">
+            <div class="job-head">
+              <div><h3>Kitware</h3><span class="role">Senior R&amp;D Engineer · Carrboro, NC</span></div>
+              <span class="date">Jun 2021 – Feb 2023</span>
+            </div>
+            <ul>
+              <li>Built scalable deep-learning pipelines for hyperspectral video segmentation with MONAI and PyTorch.</li>
+              <li>Contributed C++ features to ITK for distributed processing of meshes, images, and point sets.</li>
+              <li>Released and maintained open-source Python packages with automated testing, versioning, and CI/CD.</li>
+            </ul>
+          </article>
 
-<pre xml:space="preserve" style="display: none;">@inproceedings{sahu2018operando,
-  title={In-Operando Tracking and Prediction of 
-  Transition in Material System using LSTM},
-  author={Sahu, Pranjal and Yu, Dantong and 
-  Yager, Kevin and Dasari, Mallesham 
-  and Qin, Hong},
-  booktitle={Proceedings of the 1st 
-  International 
-  Workshop on Autonomous 
-  Infrastructure for Science},
-  pages={6},
-  year={2018},
-  organization={ACM}
-}
-</pre>
+          <article class="job">
+            <div class="job-head">
+              <div><h3>OYO Rooms</h3><span class="role">Software Developer · Gurgaon, India</span></div>
+              <span class="date">Sep 2015 – Aug 2016</span>
+            </div>
+            <ul>
+              <li>Developed REST APIs and backend services for consumer search and booking features using Ruby on Rails, PostgreSQL, Redis, and AWS.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="side-stack">
+          <aside class="side-card">
+            <h3>Technical toolkit</h3>
+            <div class="skill-tags" aria-label="Technical skills">
+              <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">MONAI</span><span class="tag">Scikit-learn</span>
+              <span class="tag">CNNs &amp; Vision Transformers</span><span class="tag">LLMs</span><span class="tag">RAG</span>
+              <span class="tag">Python</span><span class="tag">C++</span><span class="tag">CUDA</span>
+              <span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Dask &amp; Spark</span><span class="tag">Singularity</span><span class="tag">Numba</span>
+              <span class="tag">ITK / VTK</span><span class="tag">SimpleITK</span><span class="tag">OpenCV</span><span class="tag">Hugging Face</span><span class="tag">CI/CD</span><span class="tag">Agentic workflows</span>
+            </div>
+          </aside>
+          <aside class="side-card">
+            <h3>Reviewing</h3>
+            <p>MICCAI, ISBI, Journal of Medical Imaging, Scientific Reports, BMC Pulmonary Medicine, Ultrasonics, Journal of Electronic Imaging, Multimedia Systems, and Signal, Image and Video Processing.</p>
+          </aside>
+        </div>
       </div>
-    </td>
-  </tr> -->
+    </section>
 
-  <!-- <tr>
-    <td width="33%" valign="top" align="center"><a ><img src="files/protein.png" alt="sym" width="80%" border="1" style="border-color:black"></a>
-    </td><td width="67%" valign="top">
-      <p><a id="SHREC17">
-      <heading>SHREC'17 Track: Protein Shape Retrieval</heading></a><br>
-      Na Song, Daniela Craciun and others<br>
-      
-      </p>
-
-      <div class="paper" id="iclr18">
-      <a href="javascript:toggleblock(&#39;iclr18_abs&#39;)">abstract</a> |
-      <a href="https://www.researchgate.net/publication/327836044_SHREC'17_Track_Protein_Shape_Retrieval">pdf</a> |
-      <a shape="rect" href="javascript:togglebib(&#39;iclr18&#39;)" class="togglebib">bibtex</a> 
-      <br>
-      <em>Eurographics Workshop on 3D Object Retrieval</em>, 2017<br>
-      <p align="justify"> <i id="iclr18_abs" style="display: none;">The large number of protein structures deposited in the protein database provide an opportunity to examine the structure relations using computational algorithms, which can be used to classify the structures based on shape similarity. In this paper, we report the result of the SHREC 2017 track on shape retrievals from protein database. The goal of this track is to test the performance of the algorithms proposed by participants for the retrieval of bioshape (proteins). The test set is composed of 5,854 abstracted shapes from actual protein structures after removing model redundancy. Ten query shapes were selected from a set of representative molecules that have important biological functions. Six methods from four teams were evaluated and the performance is summarized in this report, in which both the retrieval accuracy and computational speed were compared. The biological relevance of the shape retrieval approaches is discussed. We also discussed the future perspectives of shape retrieval for biological molecular models.</i></p> -->
-
-
-
-<pre xml:space="preserve" style="display: none;">@inproceedings{Song2017SHREC17TP,
-  title={SHREC\9217 Track: Protein Shape Retrieval},
-  author={Na Song and Daniela Craciun and 
-  Charles Christoffer and Xusi Han and 
-  Daisuke Kihara and Guillaume Levieux 
-  and Matthieu Montes and Hong Qin and 
-  Pranjal Sahu and Genki Terashi and 
-  Haiguang Liu},
-  year={2017}
-}</pre>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Projects &amp; open source</p>
+          <h2 id="projects-title">Tools that make ideas usable</h2>
+        </div>
       </div>
-    </td>
-  </tr>
-</tbody></table>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Momentum Lab</h3>
+          <p>An interactive dashboard for evaluating momentum-based trading strategies, with a retrieval-augmented stock Q&amp;A pipeline using ChromaDB, Ollama, and real-time news retrieval.</p>
+          <a href="https://stockstrategies.net/" target="_blank" rel="noopener noreferrer">Visit Momentum Lab ↗</a>
+        </article>
+        <article class="project-card">
+          <h3>ITK-RANSAC &amp; imaging toolkits</h3>
+          <p>Open-source work in robust point-set registration and medical image analysis, including a multithreaded C++ implementation used in SlicerMorph registration workflows.</p>
+          <a href="https://github.com/InsightSoftwareConsortium" target="_blank" rel="noopener noreferrer">Explore Insight Software Consortium ↗</a>
+        </article>
+      </div>
+    </section>
 
-<table width="60%" align="center" border="0" cellpadding="20">
-  <tbody><tr><td><sectionheading>Teaching</sectionheading></td></tr>
-  <tr>
-    <td width="33%" align="center"><img src="files/medical.jpg" alt="pacman" width="80%"></td>
-    <td width="67%" valign="center">
-      <p>
-        <a href="http://www3.cs.stonybrook.edu/~cse328/index.html"><heading>CSE 328: Fundamentals of Computer Graphics </heading></a><br>
-        <strong>Instructor</strong>: Dr. Hong Qin<br>
-      </p>
-      <p>
-        <a ><heading>CSE 377: Medical Imaging</heading></a><br>
-        <strong>Instructor</strong>: Dr. Allen Tannenbaum<br>
-      </p>
-    </td>
-  </tr>
-</tbody></table>
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Education</p>
+          <h2 id="education-title">Computer science foundations</h2>
+        </div>
+      </div>
+      <div class="education-grid">
+        <article class="education-card">
+          <h3>Ph.D. in Computer Science</h3>
+          <p>Stony Brook University · GPA 3.84</p>
+          <p>Research in deep learning for biomedical imaging.</p>
+        </article>
+        <article class="education-card">
+          <h3>B.Tech. (Hons) in Computer Science and Engineering</h3>
+          <p>Indian Institute of Technology Kharagpur · GPA 8.35</p>
+        </article>
+      </div>
+    </section>
 
-<table width="60%" align="center" border="0" cellpadding="20">
-  <tbody><tr><td>
-    <sectionheading>Awards and Talks</sectionheading>
-    <ul> 
-    <li> Invited to give talk at Bell labs, Murray Hill on Deep Learning applications in Medical Imaging (2019)</li>
-    <li> Computer Science Chairman Fellowship (2016-2017)</li>
-    <li> Best Demo Award in SPIE Medical Imaging, Houston (2018)</li>
-    <li> Represented (C.G.) state in National Children Science Congress, Guwahati (2005)</li>
-    </ul>
-  </td></tr>
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Publications &amp; patents</p>
+          <h2 id="publications-title">Selected work</h2>
+        </div>
+        <p>Links point to publisher records or scholarly search results. Work marked under review or patent is labeled accordingly.</p>
+      </div>
 
-</tbody></table>
+      <div class="publication-list">
+        <article class="publication">
+          <div class="publication-year">2026</div>
+          <div><h3>H. Liu, B. Georgescu, <strong>P. Sahu</strong>, et al. <span class="status">An Ontology-Guided Chest CT Foundation Model with Large-Scale Radiology Report Supervision</span></h3><p>Under review.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2026</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Generalist+versus+Specialist+AI%3A+A+Comparative+Performance+Analysis+of+Two+Paradigms+for+Lung+Nodule+Detection+in+Chest+Radiographs" target="_blank" rel="noopener noreferrer">P. Kaviani, A. Mansoor, <strong>P. Sahu</strong>, et al. Generalist versus Specialist AI: A Comparative Performance Analysis of Two Paradigms for Lung Nodule Detection in Chest Radiographs</a></h3><p>Insights Into Imaging.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2026</div>
+          <div><h3><a href="https://doi.org/10.1038/s41598-026-52235-x" target="_blank" rel="noopener noreferrer">S. Bhat, A. Mansoor, B. Georgescu, M. Zinnen, <strong>P. Sahu</strong>, et al. PatchCLIP enables region specific contrastive health record and image joint training with patch embedding loss</a></h3><p>Scientific Reports.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2026</div>
+          <div><h3><a href="https://patents.google.com/?q=System+and+Method+for+Localization+of+Open-Vocabulary+Medical+Findings+Using+Saliency-Driven+Report+Generation+Models" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, et al. System and Method for Localization of Open-Vocabulary Medical Findings Using Saliency-Driven Report Generation Models</a></h3><p>Patent.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2023</div>
+          <div><h3><a href="https://doi.org/10.1109/ISBI53787.2023.10230669" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, J. Fishbaugh, J. Vicory, A. Khan, B. Paniagua. 3D Fourier Domain Adaptation for Improving CBCT Tooth Segmentation Under Scanner Parameter Shift</a></h3><p>IEEE International Symposium on Biomedical Imaging (ISBI).</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2023</div>
+          <div><h3><a href="https://doi.org/10.1117/1.JMI.10.S2.S22404" target="_blank" rel="noopener noreferrer">X. Duan, <strong>P. Sahu</strong>, et al. Deep-learning convolutional neural network-based scatter correction for contrast enhanced digital breast tomosynthesis in both cranio-caudal and mediolateral-oblique views</a></h3><p>Journal of Medical Imaging.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2023</div>
+          <div><h3><a href="https://doi.org/10.1001/jamanetworkopen.2023.0524" target="_blank" rel="noopener noreferrer">N. Konz, et al. A Competition, Benchmark, Code, and Data for Using Artificial Intelligence to Detect Lesions in Digital Breast Tomosynthesis</a></h3><p>JAMA Network Open.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2022</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Wavelet+Guided+3D+Deep+Model+to+improve+Dental+Microfracture+Detection" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, J. Vicory, et al. Wavelet Guided 3D Deep Model to Improve Dental Microfracture Detection</a></h3><p>MICCAI AMAI Workshop.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2022</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Reproducible+Workflow+for+Visualization+and+Analysis+of+OsteoArthritis+Abnormality+Progression" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, T. H. Greer, et al. Reproducible Workflow for Visualization and Analysis of OsteoArthritis Abnormality Progression</a></h3><p>QMSKI.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2021</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Interactive+Smoothing+Parameter+Optimization+in+DBT+Reconstruction+using+Deep+Learning" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, H. Huang, W. Zhao, H. Qin. Interactive Smoothing Parameter Optimization in DBT Reconstruction using Deep Learning</a></h3><p>Medical Image Computing and Computer-Assisted Intervention (MICCAI).</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2021</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Stabilized+Semi-Supervised+Training+for+COVID+Lesion+Segmentation" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, V. S. Kumar, H. Qin. Stabilized Semi-Supervised Training for COVID Lesion Segmentation</a></h3><p>British Machine Vision Conference (BMVC).</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">Patent</div>
+          <div><h3><a href="https://patents.google.com/?q=Paging+the+Specialist%3A+Materials+and+Methods+for+Teaming+Up+Specialist+and+Generalist+Foundational+Models+for+Optimal+Performance" target="_blank" rel="noopener noreferrer">A. Mansoor, B. Georgescu, F. Ghesu, I. Schmuecking, <strong>P. Sahu</strong>, et al. Paging the Specialist: Materials and Methods for Teaming Up Specialist and Generalist Foundational Models for Optimal Performance</a></h3><p>Patent.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2020</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Streaming+360+degree+Videos+Using+Super-Resolution" target="_blank" rel="noopener noreferrer">M. Dasari, A. Bhattacharya, S. Vargas, <strong>P. Sahu</strong>, et al. Streaming 360-Degree Videos Using Super-Resolution</a></h3><p>IEEE INFOCOM.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2019</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Using+virtual+digital+breast+tomosynthesis+for+de-noising+of+low-dose+projection+images" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, H. Huang, W. Zhao, H. Qin. Using Virtual Digital Breast Tomosynthesis for De-noising of Low-dose Projection Images</a></h3><p>IEEE International Symposium on Biomedical Imaging (ISBI).</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2018</div>
+          <div><h3><a href="https://doi.org/10.1109/JBHI.2018.2879834" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, D. Yu, M. Dasari, F. Hou, H. Qin. A Lightweight Multi-section CNN for Lung Nodule Classification and Malignancy Estimation</a></h3><p>IEEE Journal of Biomedical and Health Informatics.</p></div>
+        </article>
+        <article class="publication">
+          <div class="publication-year">2018</div>
+          <div><h3><a href="https://scholar.google.com/scholar?q=Apply+lightweight+deep+learning+on+internet+of+things+for+low-cost+and+easy-to-access+skin+cancer+detection" target="_blank" rel="noopener noreferrer"><strong>P. Sahu</strong>, D. Yu, H. Qin. Apply Lightweight Deep Learning on Internet of Things for Low-cost and Easy-to-access Skin Cancer Detection</a></h3><p>SPIE Medical Imaging · Best Demo Award.</p></div>
+        </article>
+      </div>
+    </section>
 
-<table width="60%" align="center" border="0" cellpadding="20">
-<tbody><tr><td>
-<a font-size="2" class="twitter-timeline" data-width="800" data-height="400" href="https://twitter.com/pranjalsahu?ref_src=twsrc%5Etfw">Tweets by pranjalsahu </a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-</td></tr>
-</tbody></table>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Honors &amp; service</p>
+          <h2 id="about-title">Community and recognition</h2>
+        </div>
+      </div>
+      <div class="award-strip">
+        <div class="award"><strong>Best Demo Award</strong> · SPIE Medical Imaging, 2018</div>
+        <div class="award"><strong>Computer Science Chairman Fellowship</strong> · Stony Brook University, 2016</div>
+      </div>
+    </section>
 
-  </td></tr>
-</tbody></table>
-<script xml:space="preserve" language="JavaScript">
-hideallbibs();
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('jpm15_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('fg15_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('wacv15_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('iclr15_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('cvpr15_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('iccv15_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('jmlr16_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('cvpr16_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('iclr16_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('cvpr17_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('icml17_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('nips17_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('iclr18_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('iclrw18_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('cvprw18_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('largeScaleCuriosity2018_abs');
-</script>
-<script xml:space="preserve" language="JavaScript">
-hideblock('compgan18_abs');
-</script>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow" style="color:#9fe0d3">Get in touch</p>
+          <h2 id="contact-title">Let's talk about imaging and AI.</h2>
+          <p>For research, collaboration, or engineering questions, email is the best way to reach me.</p>
+        </div>
+        <a class="button" href="mailto:pranjalsahu5@gmail.com">pranjalsahu5@gmail.com</a>
+      </div>
+    </section>
+  </main>
 
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Pranjal Sahu</span>
+    <span>
+      <a href="https://scholar.google.com/citations?user=W0LtyTkAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> ·
+      <a href="https://github.com/PranjalSahu" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/pranjal-sahu-89a3a623" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </span>
+  </footer>
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
+    function setTheme(theme, persist) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+      themeColor.content = theme === 'dark' ? '#0e171c' : '#f5f7f6';
 
-</body></html>
+      if (persist) {
+        localStorage.setItem('homepage-theme', theme);
+      }
+    }
+
+    const initialTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    setTheme(initialTheme, false);
+    themeToggle.addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+  </script>
+</body>
+</html>
