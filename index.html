@@ -139,6 +139,7 @@
     }
 
     .theme-toggle:hover { border-color: var(--teal); color: var(--teal-dark); }
+    .theme-toggle:focus-visible, .tag:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
     .hero {
       position: relative;
@@ -302,7 +303,39 @@
     .side-card p, .side-card li { color: var(--muted); font-size: .88rem; }
     .side-card ul { margin: 0; padding-left: 1.05rem; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .tag { padding: .28rem .58rem; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-background); color: var(--tag-ink); font-size: .75rem; font-weight: 650; }
+    .tag { appearance: none; padding: .28rem .58rem; border: 1px solid var(--tag-border); border-radius: 999px; background: var(--tag-background); color: var(--tag-ink); font-family: inherit; font-size: .75rem; font-weight: 650; line-height: 1.4; text-align: left; cursor: help; }
+    .skill-tooltip {
+      position: fixed;
+      z-index: 30;
+      width: min(280px, calc(100vw - 24px));
+      min-height: 2.8em;
+      padding: .7rem .8rem;
+      border: 1px solid var(--teal);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font-size: .84rem;
+      line-height: 1.5;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .12s ease, transform .12s ease;
+    }
+
+    .skill-tooltip[hidden] { display: none; }
+    .skill-tooltip.is-visible { opacity: 1; transform: translateY(0); }
+    .skill-tooltip[data-typing="true"]::after {
+      display: inline-block;
+      height: 1em;
+      margin-left: 2px;
+      border-right: 1px solid currentColor;
+      content: "";
+      vertical-align: text-bottom;
+      animation: typing-caret .9s steps(2, start) infinite;
+    }
+
+    @keyframes typing-caret { to { visibility: hidden; } }
 
     .project-grid, .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .project-card, .education-card { padding: 1.4rem; }
@@ -584,13 +617,31 @@
         <div class="side-stack">
           <aside class="side-card">
             <h3>Technical toolkit</h3>
-            <div class="skill-tags" aria-label="Technical skills">
-              <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">MONAI</span><span class="tag">Scikit-learn</span>
-              <span class="tag">CNNs &amp; Vision Transformers</span><span class="tag">LLMs</span><span class="tag">RAG</span>
-              <span class="tag">Python</span><span class="tag">C++</span><span class="tag">CUDA</span>
-              <span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Dask &amp; Spark</span><span class="tag">Singularity</span><span class="tag">Numba</span>
-              <span class="tag">ITK / VTK</span><span class="tag">SimpleITK</span><span class="tag">OpenCV</span><span class="tag">Hugging Face</span><span class="tag">CI/CD</span><span class="tag">Agentic workflows</span>
+            <div class="skill-tags">
+              <button class="tag skill-tag" type="button" aria-label="PyTorch: At Kitware, I used PyTorch to build scalable deep-learning pipelines for hyperspectral video segmentation." data-description="At Kitware, I used PyTorch to build scalable deep-learning pipelines for hyperspectral video segmentation.">PyTorch</button>
+              <button class="tag skill-tag" type="button" aria-label="TensorFlow: I use TensorFlow for chest X-ray abnormality-detection experiments at Siemens." data-description="I use TensorFlow for chest X-ray abnormality-detection experiments at Siemens.">TensorFlow</button>
+              <button class="tag skill-tag" type="button" aria-label="Keras: I use Keras to prototype image classifiers for lung-nodule detection and malignancy estimation." data-description="I use Keras to prototype image classifiers for lung-nodule detection and malignancy estimation.">Keras</button>
+              <button class="tag skill-tag" type="button" aria-label="MONAI: At Kitware, I used MONAI and PyTorch for scalable hyperspectral video segmentation pipelines." data-description="At Kitware, I used MONAI and PyTorch for scalable hyperspectral video segmentation pipelines.">MONAI</button>
+              <button class="tag skill-tag" type="button" aria-label="Scikit-learn: I use Scikit-learn to analyze classifier performance, including CT nodule model evaluation." data-description="I use Scikit-learn to analyze classifier performance, including CT nodule model evaluation.">Scikit-learn</button>
+              <button class="tag skill-tag" type="button" aria-label="CNNs and Vision Transformers: At Siemens, I designed CNN and Vision Transformer models for chest X-ray abnormality detection." data-description="At Siemens, I designed CNN and Vision Transformer models for chest X-ray abnormality detection.">CNNs &amp; Vision Transformers</button>
+              <button class="tag skill-tag" type="button" aria-label="LLMs: I used LLMs in Siemens' X-ray image-to-report system to combine images and clinical history into report drafts." data-description="I used LLMs in Siemens' X-ray image-to-report system to combine images and clinical history into report drafts.">LLMs</button>
+              <button class="tag skill-tag" type="button" aria-label="RAG: For Momentum Lab, I built stock Q&A grounded in retrieved news using retrieval-augmented generation." data-description="For Momentum Lab, I built stock Q&A grounded in retrieved news using retrieval-augmented generation.">RAG</button>
+              <button class="tag skill-tag" type="button" aria-label="Python: I use Python across Siemens report-generation workflows and Kitware medical-imaging pipelines." data-description="I use Python across Siemens report-generation workflows and Kitware medical-imaging pipelines.">Python</button>
+              <button class="tag skill-tag" type="button" aria-label="C++: At Kitware, I contributed C++ features to ITK for distributed image, mesh, and point-set processing." data-description="At Kitware, I contributed C++ features to ITK for distributed image, mesh, and point-set processing.">C++</button>
+              <button class="tag skill-tag" type="button" aria-label="CUDA: I use CUDA to accelerate GPU training and evaluation for medical-imaging models." data-description="I use CUDA to accelerate GPU training and evaluation for medical-imaging models.">CUDA</button>
+              <button class="tag skill-tag" type="button" aria-label="Docker: I use Docker to package machine-learning environments and keep imaging experiments reproducible." data-description="I use Docker to package machine-learning environments and keep imaging experiments reproducible.">Docker</button>
+              <button class="tag skill-tag" type="button" aria-label="AWS: At OYO, I used AWS to support backend services for consumer search and booking." data-description="At OYO, I used AWS to support backend services for consumer search and booking.">AWS</button>
+              <button class="tag skill-tag" type="button" aria-label="Dask and Spark: I use Dask and Spark to distribute preprocessing and evaluation across large CT datasets." data-description="I use Dask and Spark to distribute preprocessing and evaluation across large CT datasets.">Dask &amp; Spark</button>
+              <button class="tag skill-tag" type="button" aria-label="Singularity: I use Singularity to run reproducible medical-imaging experiments in shared HPC environments." data-description="I use Singularity to run reproducible medical-imaging experiments in shared HPC environments.">Singularity</button>
+              <button class="tag skill-tag" type="button" aria-label="Numba: I use Numba to speed up numerical routines in data-heavy imaging and model-evaluation workflows." data-description="I use Numba to speed up numerical routines in data-heavy imaging and model-evaluation workflows.">Numba</button>
+              <button class="tag skill-tag" type="button" aria-label="ITK and VTK: At Kitware, I worked on ITK and VTK tools for medical-image, mesh, and point-set processing." data-description="At Kitware, I worked on ITK and VTK tools for medical-image, mesh, and point-set processing.">ITK / VTK</button>
+              <button class="tag skill-tag" type="button" aria-label="SimpleITK: I use SimpleITK for CT-volume input and preprocessing in segmentation and nodule-analysis workflows." data-description="I use SimpleITK for CT-volume input and preprocessing in segmentation and nodule-analysis workflows.">SimpleITK</button>
+              <button class="tag skill-tag" type="button" aria-label="OpenCV: I use OpenCV for image handling and preprocessing in computer-vision experiments such as chest X-ray analysis." data-description="I use OpenCV for image handling and preprocessing in computer-vision experiments such as chest X-ray analysis.">OpenCV</button>
+              <button class="tag skill-tag" type="button" aria-label="Hugging Face: I use Hugging Face tooling to adapt language models for Siemens X-ray report generation." data-description="I use Hugging Face tooling to adapt language models for Siemens X-ray report generation.">Hugging Face</button>
+              <button class="tag skill-tag" type="button" aria-label="CI/CD: At Kitware, I used CI/CD to test, version, and release open-source Python packages." data-description="At Kitware, I used CI/CD to test, version, and release open-source Python packages.">CI/CD</button>
+              <button class="tag skill-tag" type="button" aria-label="Agentic workflows: At Siemens, I built agentic evaluation workflows with safety gating for CT screening reports." data-description="At Siemens, I built agentic evaluation workflows with safety gating for CT screening reports.">Agentic workflows</button>
             </div>
+            <div class="skill-tooltip" id="skill-tooltip" role="tooltip" aria-hidden="true" hidden></div>
           </aside>
           <aside class="side-card">
             <h3>Reviewing</h3>
@@ -772,6 +823,97 @@
     themeToggle.addEventListener('click', () => {
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
     });
+
+    const skillTooltip = document.getElementById('skill-tooltip');
+    let activeSkill = null;
+    let typingTimer = null;
+
+    function positionSkillTooltip(skill) {
+      const skillBounds = skill.getBoundingClientRect();
+      const tooltipBounds = skillTooltip.getBoundingClientRect();
+      const margin = 12;
+      const left = Math.max(margin, Math.min(
+        skillBounds.left + (skillBounds.width - tooltipBounds.width) / 2,
+        window.innerWidth - tooltipBounds.width - margin
+      ));
+      let top = skillBounds.bottom + 8;
+
+      if (top + tooltipBounds.height > window.innerHeight - margin && skillBounds.top - tooltipBounds.height - 8 >= margin) {
+        top = skillBounds.top - tooltipBounds.height - 8;
+      }
+
+      skillTooltip.style.left = `${left}px`;
+      skillTooltip.style.top = `${top}px`;
+    }
+
+    function hideSkillTooltip(skill) {
+      if (activeSkill !== skill) {
+        return;
+      }
+
+      window.clearInterval(typingTimer);
+      activeSkill = null;
+      skillTooltip.hidden = true;
+      skillTooltip.classList.remove('is-visible');
+      skillTooltip.removeAttribute('data-typing');
+      skillTooltip.setAttribute('aria-hidden', 'true');
+    }
+
+    function showSkillTooltip(skill) {
+      if (activeSkill === skill) {
+        return;
+      }
+
+      window.clearInterval(typingTimer);
+      activeSkill = skill;
+      skillTooltip.textContent = '';
+      skillTooltip.hidden = false;
+      skillTooltip.setAttribute('aria-hidden', 'false');
+      positionSkillTooltip(skill);
+      requestAnimationFrame(() => {
+        if (activeSkill === skill) {
+          skillTooltip.classList.add('is-visible');
+        }
+      });
+
+      const description = skill.dataset.description;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        skillTooltip.textContent = description;
+        positionSkillTooltip(skill);
+        return;
+      }
+
+      skillTooltip.dataset.typing = 'true';
+      let typedCharacters = 0;
+      typingTimer = window.setInterval(() => {
+        typedCharacters += 1;
+        skillTooltip.textContent = description.slice(0, typedCharacters);
+        positionSkillTooltip(skill);
+
+        if (typedCharacters >= description.length) {
+          window.clearInterval(typingTimer);
+          skillTooltip.removeAttribute('data-typing');
+        }
+      }, 22);
+    }
+
+    document.querySelectorAll('.skill-tag').forEach((skill) => {
+      skill.addEventListener('pointerenter', () => showSkillTooltip(skill));
+      skill.addEventListener('pointerleave', () => hideSkillTooltip(skill));
+      skill.addEventListener('focus', () => showSkillTooltip(skill));
+      skill.addEventListener('blur', () => hideSkillTooltip(skill));
+    });
+
+    window.addEventListener('resize', () => {
+      if (activeSkill) {
+        positionSkillTooltip(activeSkill);
+      }
+    });
+    document.addEventListener('scroll', () => {
+      if (activeSkill) {
+        positionSkillTooltip(activeSkill);
+      }
+    }, true);
   </script>
 </body>
 </html>
